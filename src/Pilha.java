@@ -1,3 +1,4 @@
+import java.util.Calendar;
 import java.util.NoSuchElementException;
 
 public class Pilha<E> {
@@ -54,7 +55,19 @@ public class Pilha<E> {
 	 */
 	public Pilha<E> subPilha(int numItens) {
 		
-		// TODO
+		if(numItens <= 0 || vazia()){
+			throw new IllegalArgumentException("Pilha vazia, número de itens 0 ou negativo ou ");
+		}
 		return null;
+	}
+
+	public String percorrePilhaSemDesempilhar(){
+		Celula<E> aux = this.topo;
+		String g = "";
+		do{
+			g += String.valueOf(aux.getItem());
+			aux = aux.getProximo();
+		}while(!aux.equals(fundo));
+		return g;
 	}
 }

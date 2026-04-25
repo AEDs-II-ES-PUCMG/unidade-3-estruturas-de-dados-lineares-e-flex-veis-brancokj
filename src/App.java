@@ -1,6 +1,9 @@
 import java.nio.charset.Charset;
 import java.time.LocalDate;
 import java.util.Scanner;
+
+import org.junit.jupiter.params.shadow.com.univocity.parsers.conversions.IntegerConversion;
+
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
@@ -201,19 +204,23 @@ public class App {
     	
     	return pedido;
     }
-    
+
+    static Pilha<Integer> pilhaMatricula = new Pilha<Integer>();
     /**
      * Finaliza um pedido, momento no qual ele deve ser armazenado em uma pilha de pedidos.
      * @param pedido O pedido que deve ser finalizado.
      */
     public static void finalizarPedido(Pedido pedido) {
-    	
-    	// TODO
+    	int numero = 0;
+        for (int i = 0; i < 5; i++) {
+            numero = lerOpcao("Digite um digito da sua matricula", Integer.class);
+            pilhaMatricula.empilhar(numero);
+        }
+        
     }
-    
+
     public static void listarProdutosPedidosRecentes() {
-    	
-    	// TODO
+        System.out.println(pilhaMatricula.percorrePilhaSemDesempilhar());
     }
     
 	public static void main(String[] args) {
