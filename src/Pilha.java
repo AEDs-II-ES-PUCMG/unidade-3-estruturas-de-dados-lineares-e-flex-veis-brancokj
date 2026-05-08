@@ -55,18 +55,39 @@ public class Pilha<E> {
 	public Pilha<E> subPilha(int numItens) {
 		
 		if(numItens <= 0 || vazia()){
-			throw new IllegalArgumentException("Pilha vazia, número de itens 0 ou negativo ou ");
+			throw new IllegalArgumentException("Pilha vazia, número de itens 0");
 		}
-		return null;
+
+		Pilha<E> sub = new Pilha<>();
+		Celula<E> cAux = this.topo;
+		Pilha<E> aux = new Pilha<>();
+
+		for (int i = 0; i < numItens; i++) {
+			if(cAux == fundo){
+				throw new IllegalArgumentException("Pilha sem elementos suficientes");
+			}
+
+			aux.empilhar(cAux.getItem());
+
+			cAux = cAux.getProximo();
+		}
+
+		while(!aux.vazia()){
+			sub.empilhar(aux.desempilhar());
+		}
+
+		return sub;
 	}
 
-	public String percorrePilhaSemDesempilhar(){
-		Celula<E> aux = this.topo;
-		String g = "";
-		do{
-			g += String.valueOf(aux.getItem());
-			aux = aux.getProximo();
-		}while(!aux.equals(fundo));
-		return g;
-	}
+	// private Object percorrePilhaSemDesempilharPorFor(int qnt){
+	// 	Celula<E> aux = this.topo;
+	// 	String g = "";
+	// 	for (int i = 0; i < array.length; i++) {
+			
+	// 	}
+	// 		g += String.valueOf(aux.getItem());
+	// 		aux = aux.getProximo();
+	// 	}while(!aux.equals(fundo));
+	// 	return g;
+	// }
 }
