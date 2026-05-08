@@ -38,7 +38,6 @@ public class Pilha<E> {
 		}
 
 		return topo.getItem();
-
 	}
 
 	/**

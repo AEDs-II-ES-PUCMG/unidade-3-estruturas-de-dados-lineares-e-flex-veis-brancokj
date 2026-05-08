@@ -24,6 +24,9 @@ public class App {
 
     /** Pilha de pedidos */
     static Pilha<Pedido> pilhaPedidos = new Pilha<>();
+
+    /** Pilha de produtos recentes */
+    static Pilha<Produto> pilhaRecentes = new Pilha<>();
         
     static void limparTela() {
         System.out.print("\033[H\033[2J");
@@ -205,18 +208,22 @@ public class App {
     	return pedido;
     }
 
-    static Pilha<Integer> pilhaMatricula = new Pilha<Integer>();
     /**
      * Finaliza um pedido, momento no qual ele deve ser armazenado em uma pilha de pedidos.
      * @param pedido O pedido que deve ser finalizado.
      */
     public static void finalizarPedido(Pedido pedido) {
-    	int numero = 0;
-        for (int i = 0; i < 5; i++) {
-            numero = lerOpcao("Digite um digito da sua matricula", Integer.class);
-            pilhaMatricula.empilhar(numero);
+    	if(pedido == null){
+            System.out.println("Não é possível adicionar um pedido nulo");
+            return;
         }
+        pilhaPedidos.empilhar(pedido);
         
+        for (Produto produto : pedido.getProdutos()) {
+            pilhaRecentes.empilhar(produto);
+        }
+
+        System.out.println("Pedido finalizado com sucesso");
     }
 
     public static void listarProdutosPedidosRecentes() {
