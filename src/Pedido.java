@@ -101,7 +101,8 @@ public class Pedido implements Comparable<Pedido>{
 	public String toString() {
 		
 		StringBuilder stringPedido = new StringBuilder();
-		
+
+		stringPedido.append("\n");
 		stringPedido.append(String.format("Número do pedido: %02d\n", idPedido));
 		
 		DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -121,7 +122,7 @@ public class Pedido implements Comparable<Pedido>{
 		}
 		
 		stringPedido.append("Valor total do pedido: R$ " + String.format("%.2f", valorFinal()));
-		
+		stringPedido.append("\n");
 		return stringPedido.toString();
 	}
 	

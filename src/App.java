@@ -13,6 +13,8 @@ public class App {
      */
     static String nomeArquivoDados;
 
+    static Pedido pedidoGlobal;
+
     /** Scanner para leitura de dados do teclado */
     static Scanner teclado;
 
@@ -23,7 +25,7 @@ public class App {
     static int quantosProdutos = 0;
 
     /** Pilha de pedidos */
-    static Pilha<Pedido> pilhaPedidos = new Pilha<>();
+    static Fila<Pedido> filaPedidos = new Fila<>();
 
     /** Pilha de produtos recentes */
     static Pilha<Produto> pilhaRecentes = new Pilha<>();
@@ -43,6 +45,19 @@ public class App {
     static void cabecalho() {
         System.out.println("AEDs II COMÉRCIO DE COISINHAS");
         System.out.println("=============================");
+    }
+
+    static void cadastroNome(){
+        Fila<Character> filaNome = new Fila<>();
+        Character[] nome = {'G', 'U', 'S', 'T', 'A', 'V', 'O', 'L', 'E', 'O', 'N', 'A', 'R', 'D', 'I',};
+        for (int i = 0; i < nome.length; i++) {
+            filaNome.enfileirar(nome[i]);
+        }
+
+        System.out.println("Adicionado a fila Gustavo Leonardi");
+        Character letra = 'O';
+        int teste = filaNome.ocorrenciaDeCaracter(letra);
+        System.out.println(teste);
     }
 
     static <T extends Number> T lerOpcao(String mensagem, Class<T> classe) {
@@ -72,6 +87,7 @@ public class App {
         System.out.println("4 - Iniciar novo pedido");
         System.out.println("5 - Fechar pedido");
         System.out.println("6 - Listar produtos dos pedidos mais recentes");
+        System.out.println("7 - Listar pedidos");
         System.out.println("0 - Sair");
         System.out.print("Digite sua opção: ");
         return Integer.parseInt(teclado.nextLine());
@@ -219,6 +235,7 @@ public class App {
                 System.out.println("Produto não encontrado");
                 i--;
             } else {
+                System.out.println("Produto encontrado e adicionado ao pedido");
                 pedido.incluirProduto(produto);
             }
         }
@@ -233,17 +250,20 @@ public class App {
      * @param pedido O pedido que deve ser finalizado.
      */
     public static void finalizarPedido(Pedido pedido) {
-        if (pedido == null) {
-            System.out.println("Não é possível adicionar um pedido nulo");
-            return;
+        System.out.println("");
+        Produto[] vetorProduto = pedido.getProdutos();
+        for (int i = 0; i<vetorProduto.length; i++) {
+            if(vetorProduto[i] != null){
+                pilhaRecentes.empilhar(vetorProduto[i]);
+            }
         }
-        pilhaPedidos.empilhar(pedido);
-
-        for (Produto produto : pedido.getProdutos()) {
-            pilhaRecentes.empilhar(produto);
-        }
-        
+        filaPedidos.enfileirar(pedido);
+        pedidoGlobal = null;
         System.out.println("Pedido finalizado com sucesso");
+    }
+
+    public static void percorrerPedidos(){
+        filaPedidos.imprimirLista();
     }
 
     public static void listarProdutosPedidosRecentes() {
@@ -253,7 +273,7 @@ public class App {
             return;
         }
 
-        Pilha<Object> aux = new Pilha<>();
+        Pilha<Produto> aux = new Pilha<>();
         for (int i = 0; i < qnt; i++) {
             if (pilhaRecentes.vazia()) {
                 System.out.println("Sem produtos recentes");
@@ -276,8 +296,6 @@ public class App {
         nomeArquivoDados = "produtos.txt";
         produtosCadastrados = lerProdutos(nomeArquivoDados);
 
-        Pedido pedido = null;
-
         int opcao = -1;
 
         do {
@@ -286,9 +304,11 @@ public class App {
                 case 1 -> listarTodosOsProdutos();
                 case 2 -> mostrarProduto(localizarProduto());
                 case 3 -> mostrarProduto(localizarProdutoDescricao());
-                case 4 -> pedido = iniciarPedido();
-                case 5 -> { finalizarPedido(pedido); pedido = null;}
+                case 4 -> pedidoGlobal = iniciarPedido();
+                case 5 -> finalizarPedido(pedidoGlobal);
                 case 6 -> listarProdutosPedidosRecentes();
+                case 7 -> percorrerPedidos();
+                // case 7 -> cadastroNome();
             }
             pausa();
         } while (opcao != 0);

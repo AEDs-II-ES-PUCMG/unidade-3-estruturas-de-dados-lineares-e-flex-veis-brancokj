@@ -63,7 +63,7 @@ public class Pilha<E> {
 		Pilha<E> aux = new Pilha<>();
 
 		for (int i = 0; i < numItens; i++) {
-			if(cAux == fundo){
+			if(cAux == null){
 				throw new IllegalArgumentException("Pilha sem elementos suficientes");
 			}
 
